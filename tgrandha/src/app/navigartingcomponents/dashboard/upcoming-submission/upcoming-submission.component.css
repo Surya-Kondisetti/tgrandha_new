@@ -1,0 +1,74 @@
+.upcoming-submission-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 2px 8px rgba(49, 56, 98, 0.07);
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.submission-detail {
+  gap: 2rem;
+}
+
+.subtitle {
+  color: #777777;
+  font-size: 0.8rem;
+  padding: 8px 0 0px;
+  font-family: "Manrope", sans-serif;
+}
+
+.due-row {
+  display: grid;
+  align-items: center;
+  padding: 12px 30px;
+
+}
+
+.due-row .due-dates {
+  color: #777777;
+  font-family: "Manrope", sans-serif;
+}
+
+.due-date {
+  color: #FE9C47;
+  font-weight: 600;
+}
+
+button {
+  background: #313862;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 3px 24px;
+  margin-left: auto;
+  cursor: pointer;
+  margin: 10px 0px;
+}
+
+.submission-detail {
+  display: flex;
+
+}
+
+.submission-users {
+  display: grid;
+  padding: 12px 0px;
+  color: #102437;
+  font-family: "Manrope", sans-serif;
+}
+
+.submission-icon img {
+  background-color: #8ADDCE;
+  padding: 20px;
+  border-radius: 50%;
+  max-width: 90%;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-family: "Manrope", sans-serif;
+  color:#313862;
+  font-weight: 700;
+  padding: 10px 0px 0px 10px;
+}

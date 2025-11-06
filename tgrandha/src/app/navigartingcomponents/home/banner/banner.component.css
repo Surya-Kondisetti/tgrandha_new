@@ -1,0 +1,59 @@
+.banner-left img{
+  max-width: 100%;
+  margin-top: -32%;
+}
+.banner-details{
+   display: flex;
+   justify-content: end;
+   max-width: 100%;
+}
+.data{
+  max-width: 40%;
+  padding: 10% 0 0 10%;
+}
+.data h1{
+  font-family: 'Raleway', sans-serif;
+  font-size: 4rem;
+  line-height: 90%;
+  font-weight: bold;
+}
+
+.data h1 span{
+  color: #FE9C47;
+}
+.data p{
+  color: #102437;
+  font-family: 'Raleway', sans-serif;
+}
+
+button{
+  background-color: #FE9C47;
+  color: #fff;
+  font-family: 'Raleway', sans-serif;
+  padding: 10px 40px;
+  border: none;
+  font-weight: bold;
+  border-radius: 20px;
+}
+
+.card{
+  background: linear-gradient(45deg,#2E3F50 0%,#102437 100%);
+  height: 200px;
+  top: -130%;
+  margin: 0px 20px;
+  border-radius: 30px;
+}
+.row{
+  margin: 0px 5%
+}
+.card img{
+  max-width: 20%;
+  margin: 8% 12% 0;
+}
+.card h1{
+  max-width: 300px;
+  font-size: 1.8rem;
+  padding: 15px 40px;
+  color: #fff;
+  font-family: 'Raleway', sans-serif;
+}

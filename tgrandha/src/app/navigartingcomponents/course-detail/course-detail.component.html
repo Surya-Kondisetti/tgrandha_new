@@ -1,0 +1,69 @@
+<app-navbar></app-navbar>
+
+<div *ngIf="course" class="course-detail-page">
+  <div class="header-section">
+    <nav class="breadcrumb">
+      Home > Courses > <span class="highlight">{{ course.title }}</span>
+    </nav>
+    <h1>{{ course.title }}</h1>
+    <p class="attended">{{ course.attendees }} Attended this course</p>
+    <p class="description">{{ course.description }}</p>
+  </div>
+
+  <div class="course-main">
+    <div class="left">
+      <div class="recruiter-box">
+        <p>Currently this Skill is recruited by these companies</p>
+        <small>This course is highly recommended for top industry companies.</small>
+        <div class="recruiter-logos">
+          <img *ngFor="let company of course.companies" 
+               [src]="'assets/images/' + company" [alt]="company" />
+        </div>
+      </div>
+
+      <div class="curriculum">
+        <h4>Course Curriculum</h4>
+        <p class="duration">{{ course.duration }}</p>
+        <ul>
+          <li *ngFor="let item of course.curriculum; index as i" 
+              (click)="showContent(item, i)" 
+              style="cursor:pointer;">
+            › <strong>{{ item.title }}</strong>
+            <div *ngIf="selectedContent === item" style="margin-left: 20px; margin-top: 5px;">
+              <p>{{ item.content }}</p>
+              <a *ngIf="item.videoUrl" [href]="item.videoUrl" target="_blank">Watch Video</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="requirements">
+        <h4>Requirements</h4>
+        <ul>
+          <li *ngFor="let req of course.requirements">{{ req }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="course-card">
+        <img [src]="course.image" alt="{{ course.title }}" />
+        <h2>{{ course.price | currency:'INR' }}</h2>
+        <div class="buttons">
+          <button class="add-to-cart">Add to cart</button>
+          <button class="buy-now" [disabled]="purchased" (click)="buyNow()">
+            {{ purchased ? 'Purchased' : 'Buy Now' }}
+          </button>
+        </div>
+        <div class="features">
+          <p>This Course Includes</p>
+          <ul>
+            <li *ngFor="let feature of course.features">{{ feature }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

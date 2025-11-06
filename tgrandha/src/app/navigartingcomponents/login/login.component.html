@@ -1,0 +1,38 @@
+<app-navbar></app-navbar>
+<div class="container">
+  <div class="left-panel">
+    <h1>Login</h1>
+    <p>Please login to your account first</p>
+    <div class="form-group">
+      <input type="email" placeholder="Enter your email here" [(ngModel)]="userData.email" />
+    </div>
+    <div class="form-group password">
+      <input type="password" placeholder="Password" [(ngModel)]="userData.password" />
+      <i class="fas fa-eye"></i>
+    </div>
+    <div class="forgot">
+      <a href="#">Forget Password</a>
+    </div>
+    <p style="text-align:center; margin-bottom: 10px; color:#888">or login with</p>
+    <button class="social-btn">
+      <img src="https://img.icons8.com/color/512/google-logo.png" alt="" width="20" style="margin-right: 10px" /> Google
+    </button>
+    <button class="social-btn">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/2021_Facebook_icon.svg/2048px-2021_Facebook_icon.svg.png" alt="" width="20" style="margin-right: 10px" /> Facebook
+    </button>
+    <button class="login-btn" (click)="login()">Login</button>
+    <p class="signup-text">
+      Don’t have an account? <a (click)="register()">Sign Up here</a>
+    </p>
+  </div>
+  <div class="right-panel">
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

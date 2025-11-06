@@ -1,0 +1,414 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Inter:wght@400;600&family=Roboto:wght@400;700&display=swap');
+
+/* General Layout */
+body,
+* {
+  font-family: 'Albert Sans', 'Inter', 'Roboto', sans-serif;
+  color: #000000;
+  box-sizing: border-box;
+}
+
+/* Container */
+.container {
+  max-width: 1200px !important;
+  margin: 3% auto 10% !important;
+
+}
+
+/* Navigation Tabs */
+.nav-tabs .nav-link {
+  border: none;
+  color: #000;
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link.active {
+  border-bottom: 3px solid #FF7600;
+  color: #FF7600 !important;
+  font-weight: bold;
+}
+
+.user {
+  border: 10px soild #fff;
+}
+
+/* Card & Box Styles */
+.card {
+  border: none !important;
+  box-shadow: none !important;
+  background-color: #F3F3F3;
+}
+
+/* Sidebar Text */
+h5,
+h6 {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.col-md-8 {
+  background-color: #F3F3F3;
+  border-radius: 20px;
+  padding: 5%;
+}
+
+/* Badges */
+.badge {
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+/* Skill Badge */
+.badge.bg-secondary {
+  background-color: #E5E7EB !important;
+  color: #111;
+}
+
+.user6 {}
+
+/* Role Badge */
+.badge.bg-light {
+  background-color: #E5E7EB !important;
+  color: #000;
+}
+
+.description {
+  font-size: 0.8rem !important;
+  color: #9FA7AF;
+  font-weight: 400;
+}
+
+.user7 img {
+  margin-top: 0% !important;
+  border: 5px solid #fff;
+}
+
+.user-submit {
+  background-color: #FE9C47 !important;
+  max-width: 20%;
+  padding: 15px 20px !important;
+  border-radius: 30px !important;
+}
+.job-card{
+  background-color: #fff !important;
+}
+
+
+/* Buttons */
+.btn-outline-primary {
+  border-radius: 30px;
+  border-color: #FFF;
+  color: #111;
+}
+
+button {
+  background-color: #fff !important;
+  color: #000 !important;
+  border-radius: 10px !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: #FFF;
+  color: #111;
+}
+
+/* Submit Button */
+.btn-submit {
+  background-color: #FF7600;
+  color: #fff;
+  border-radius: 25px;
+  padding: 8px 25px;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+  background-color: #e65c00;
+}
+.job-title{
+  font-size: 1rem !important;
+
+}
+
+/* Form Inputs */
+.form-control,
+.form-select {
+  border-radius: 25px;
+  border: 1px solid #E5E7EB;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+}
+
+/* Feedback Textarea */
+textarea.form-control {
+  resize: none;
+  font-size: 0.95rem;
+  min-height: 120px;
+}
+
+/* Profile Image */
+img.rounded-circle {
+  object-fit: cover;
+  width: 70px;
+  height: 70px;
+  margin-top: -15%;
+  margin-left: 7%;
+}
+
+h5 {
+  margin-top: -15px;
+  margin-left: -3%;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+/* Feedback Card Content */
+.card p {
+  font-size: 0.9rem;
+  color: #9FA7AF;
+}
+
+.card h6 {
+  font-size: 1.2rem;
+  font-weight: 600;
+
+}
+
+/* Pagination Button Alignment */
+.mt-3 .btn {
+  min-width: 100px;
+}
+
+.users {
+  padding: 15px 10px;
+}
+
+/* Section Headings */
+h6 {
+  color: #000;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+hr {
+  max-width: 100%;
+  margin: 3% 5%;
+}
+
+.users3 {
+  padding: 15px 10px;
+}
+
+.users1 {
+  padding: 15px 10px;
+}
+
+/* Portfolio Image */
+img[alt='LinkedIn Portfolio'] {
+  margin: 10px 20px;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Profile Name & ID */
+.text-muted.mb-0 {
+  font-size: 0.9rem;
+}
+
+.descr {
+  color: #9FA7AF;
+  font-size: 0.7rem !important;
+  margin-left: -5px !important;
+  font-weight: 300;
+}
+
+.ranking i {
+  color: #9FA7AF !important;
+  font-size: 3rem !important;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  padding: 5px 30px;
+}
+
+/* Page Select Dropdown */
+select.form-select {
+  background-color: #fff;
+}
+
+/* Spinner Loader */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  color: #FF7600;
+}
+
+/* Message Center Layout */
+.message-center {
+  display: flex;
+  height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+.sidebar {
+  width: 20%;
+  background: #f3f3f3;
+  padding: 15px;
+}
+
+.profile {
+  .cover {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+  }
+
+  .info {
+    text-align: center;
+    margin-top: -30px;
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin: 8px 0 0;
+    }
+
+    .status {
+      color: #ff7600;
+      font-size: 14px;
+    }
+  }
+
+  .tags {
+    margin-top: 20px;
+
+    h4 {
+      margin-bottom: 5px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+
+      span {
+        background: #e0e0e0;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+    }
+
+    .portfolio-img {
+      width: 100px;
+      height: auto;
+      margin-top: 10px;
+    }
+  }
+}
+
+.chat-section {
+  width: 80%;
+  display: flex;
+}
+
+.chat-list {
+  width: 25%;
+  background: #1a1a1a;
+  color: #fff;
+  padding: 15px;
+}
+
+.chat-item {
+  background: #2c2c2c;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+
+  &.active {
+    background: #000;
+  }
+
+  .badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #00d084;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 12px;
+  }
+}
+
+.chat-box {
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.messages {
+  overflow-y: auto;
+  max-height: 75vh;
+
+  .message {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    width: fit-content;
+    max-width: 60%;
+
+    span {
+      font-size: 10px;
+      display: block;
+      margin-top: 4px;
+      color: #888;
+    }
+
+    &.you {
+      background: #d2fff1;
+      margin-left: auto;
+      text-align: right;
+    }
+
+    &.other {
+      background: #ffe2cd;
+    }
+  }
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+  }
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+
+    &.send {
+      color: #ff7600;
+    }
+  }
+}

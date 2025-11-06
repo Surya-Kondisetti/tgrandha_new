@@ -1,0 +1,9 @@
+<svg [attr.width]="size" [attr.height]="size">
+  <circle [attr.r]="radius" [attr.cx]="size / 2" [attr.cy]="size / 2" [attr.stroke]="'#FF9900'" [attr.stroke-width]="stroke" fill="none" />
+  <circle r="46" [attr.cx]="size / 2" [attr.cy]="size / 2" fill="#8ADDCE" stroke="#8ADDCE" stroke-width="0" opacity="0.8" />
+  <circle [attr.r]="radius" [attr.cx]="size / 2" [attr.cy]="size / 2" [attr.stroke]="'#FF9900'" fill="none" [attr.stroke-width]="stroke" [attr.stroke-dasharray]="circumference" [attr.stroke-dashoffset]="dashOffset" stroke-linecap="round" style="transform: rotate(-90deg); transform-origin: 50% 50%;" />
+  <text x="50%" y="54%" text-anchor="middle" [attr.font-size]="size * 0.27" fill="#234" font-weight="bold">
+    {{ value }}
+    <tspan [attr.font-size]="size * 0.17" fill="#34495e" font-weight="normal"> / {{ max }}</tspan>
+  </text>
+</svg>

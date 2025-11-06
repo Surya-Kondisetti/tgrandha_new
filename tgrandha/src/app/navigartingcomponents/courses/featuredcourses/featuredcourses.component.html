@@ -1,0 +1,74 @@
+<section>
+  <div class="data">
+    <div class="filters">
+      <div class="filter-header">
+        <h4>Filters</h4>
+        <button (click)="resetFilters()">Reset</button>
+      </div>
+      <hr class="filter-divider">
+      <div class="filter-section">
+        <div class="filter-section-header">
+          <h5>Price</h5>
+          <a href="#" class="hide-link">Hide</a>
+        </div>
+        <label><input type="checkbox" [(ngModel)]="filters.price.paid"> Paid</label>
+        <label><input type="checkbox" [(ngModel)]="filters.price.free"> Free</label>
+      </div>
+      <hr class="filter-divider">
+      <div class="filter-section">
+        <div class="filter-section-header">
+          <h5>Basis</h5>
+          <a href="#" class="hide-link">Hide</a>
+        </div>
+        <label><input type="checkbox" [(ngModel)]="filters.basis.code"> Code</label>
+        <label><input type="checkbox" [(ngModel)]="filters.basis.lowCode"> Low Code</label>
+        <label><input type="checkbox" [(ngModel)]="filters.basis.noCode"> No Code</label>
+      </div>
+      <hr class="filter-divider">
+      <div class="filter-section">
+        <div class="filter-section-header">
+          <h5>Technologies</h5>
+          <a href="#" class="hide-link">Hide</a>
+        </div>
+        <label *ngFor="let tech of allTechnologies">
+          <input type="checkbox" [(ngModel)]="filters.technologies[tech]"> {{ tech }}
+        </label>
+        <a href="#" class="see-all">SEE ALL</a>
+      </div>
+    </div>
+    <div class="content">
+      <h2>Featured Courses</h2>
+      <div class="filter-tags">
+        <button *ngFor="let lvl of levels" (click)="setLevelFilter(lvl)" [class.active]="levelFilter === lvl">{{ lvl }}</button>
+        <button class="sort-by">Sort By</button>
+      </div>
+      <div class="course-grid">
+        <div class="course-card" *ngFor="let course of paginatedCourses" (click)="goToCourseDetails(course._id)">
+          <div class="course-tag">{{ course.category }}</div>
+          <div class="course-image">
+            <img [src]="course.image" [alt]="course.title">
+          </div>
+          <div class="users">
+            <h4 class="course-title">{{ course.title }}</h4>
+            <div class="course-meta">
+              <span class="rating">⭐ {{ course.rating.toFixed(1) }} (620)</span>
+              <span class="lessons">{{ course.lessons }} Lessons</span>
+            </div>
+            <div class="course-footer">
+              <span class="author">{{ course.author }}</span>
+              <span class="price">
+                ${{ (course.price / 100).toFixed(2) }}
+                <del *ngIf="course.originalPrice">${{ (course.originalPrice / 100).toFixed(2) }}</del>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pagination">
+        <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">Prev</button>
+        <button *ngFor="let page of [].constructor(totalPages); let i = index" (click)="changePage(i + 1)" [class.active]="currentPage === i + 1">{{ i + 1 }}</button>
+        <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+      </div>
+    </div>
+  </div>
+</section>

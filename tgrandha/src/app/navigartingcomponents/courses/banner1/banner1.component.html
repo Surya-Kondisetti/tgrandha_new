@@ -1,0 +1,14 @@
+<div class="fullscreen-container">
+    <div class="header">
+        <h1>Classes Taught by</h1>
+        <span>
+          <img src="../../../../assets/ph_chalkboard-teacher.png" alt="logo">
+        </span>
+        <h1>Industry Experts</h1>
+        <p>Selftaught teachers are icons, experts, and industry rock stars excited to share their experience, wisdom, and trusted tools with you.</p>
+    </div>
+    <div class="capsule-container">
+        <div *ngFor="let card of cards; let i = index" class="capsule-card" [ngClass]="getCardClass(i)">
+        </div>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+<div class="course-list-card">
+  <h3>My Courses</h3>
+  <div class="courses">
+    <div class="course-row" *ngFor="let course of enrolledCourses">
+      <div class="course-icon">
+        <img [src]="course.image" alt="check the connection">
+      </div>
+      <div class="course-info">
+        <div class="course-title">{{ course.title }}</div>
+        <div class="course-meta">
+          Progress <span>15%</span> &bull; Sessions completed <span class="users">4/{{ course.lessons }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="see-all">See all courses</div>
+  </div>
+</div>

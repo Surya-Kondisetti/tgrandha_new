@@ -1,0 +1,22 @@
+<div class="task-box">
+  <div class="task-header">
+    <span class="task-title">Task Completed</span>
+    <select class="task-select">
+      <option selected>Monthly</option>
+    </select>
+  </div>
+  <div class="chart-content">
+    <div class="chart-y-axis">
+      <div *ngFor="let y of [25, 20, 15, 10, 5]" class="chart-y-label">{{ y }}</div>
+    </div>
+    <div class="chart-bars">
+      <div *ngFor="let item of chartData; let i = index" class="bar-box" [class.current]="i === chartData.length - 1" (mouseenter)="hoveredIndex = i" (mouseleave)="hoveredIndex = null">
+        <div class="bar" [ngStyle]="{ height: (item.value / maxValue * 110) + 'px' }"></div>
+        <div class="bar-label" [class.current]="i === chartData.length - 1">{{ item.label }}</div>
+        <div class="bar-tooltip" *ngIf="hoveredIndex === i">
+          <span>{{ item.value }} Task</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

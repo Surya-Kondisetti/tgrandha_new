@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+.wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  padding: 4rem;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(180deg, #ECFAF8 0%,#FFFFFF 100%);
+  justify-content: space-evenly;
+  margin-top: -14%;
+}
+
+
+.left h1 {
+  font-size: 3.5rem;
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  line-height: 90%;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+}
+
+.dropdown select {
+  padding: 0.5rem 2rem;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  font-family: "Inter", sans-serif;
+  background-color: #fff;
+
+  color: #333;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.pill-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2.5rem 4.5rem;
+  border-radius: 999px;
+  background-color: #fff;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.4s ease;
+}
+
+.pill-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background-color: #D8F5EF;
+  border-radius: 50%;
+  transform: translate(100%, -100%) scale(0);
+  transition: transform 0.5s ease;
+  transform-origin: top right;
+}
+
+.pill-card:hover::before {
+  transform: translate(0, 0) scale(1);
+}
+
+.pill-card:hover {
+  color: #000;
+}

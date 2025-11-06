@@ -1,0 +1,38 @@
+<section class="course-section">
+  <h2>A broad selection of courses</h2>
+
+  <div class="category-buttons">
+    <button *ngFor="let category of categories" [class.active]="category === selectedCategory"
+      (click)="selectCategory(category)">
+      {{ category }}
+    </button>
+  </div>
+
+  <div class="course-grid">
+    <div class="course-card" *ngFor="let course of filteredCourses">
+      <div class="course-tag">{{ course.category }}</div>
+      <div class="course-image">
+        <img [src]="course.image" alt="{{ course.title }}">
+      </div>
+      <div class="users">
+        <h4 class="course-title">{{ course.title }}</h4>
+        <div class="course-meta">
+          <span class="rating">⭐ {{ course.rating }} (620)</span>
+          <span class="lessons">{{ course.lessons }} Lessons</span>
+        </div>
+        <div class="course-footer">
+          <span class="author">👤 {{ course.author }}</span>
+          <span class="price">
+            ${{ course.price }}
+            <del *ngIf="course.originalPrice">${{ course.originalPrice }}</del>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="explore-container">
+    <button class="explore-btn" (click)="exploreMore()">Explore More</button>
+  </div>
+
+</section>

@@ -1,0 +1,28 @@
+<div class="success-section">
+  <h2 class="title">Success Story</h2>
+  <p class="subtitle">
+    Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint.
+    Velit officia consequat duis enim velit.
+  </p>
+
+  <div class="carousel-container">
+    <button class="arrow left" (click)="prev()">
+      &#8249;
+    </button>
+
+    <div class="cards">
+      <div class="card" *ngFor="let story of visibleStories">
+        <div class="image-placeholder"></div>
+        <p class="quote">
+          {{ story.quote }}
+        </p>
+        <h4 class="name">{{ story.name }}</h4>
+        <span class="role">{{ story.role }}</span>
+      </div>
+    </div>
+
+    <button class="arrow right" (click)="next()">
+      &#8250;
+    </button>
+  </div>
+</div>

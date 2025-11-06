@@ -1,0 +1,72 @@
+.success-section {
+  background-color: #eaf8f8;
+  padding: 2rem;
+  text-align: center;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.subtitle {
+  color: #6c6c6c;
+  margin-bottom: 2rem;
+}
+
+.carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.arrow {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #1a1a1a;
+}
+
+.cards {
+  display: flex;
+  gap: 1rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  width: 300px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.image-placeholder {
+  width: 100px;
+  height: 100px;
+  background-color: #d1d1d1;
+  border-radius: 50%;
+  margin: 0 auto -50px;
+  position: relative;
+  top: -50px;
+}
+
+.quote {
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  color: #444;
+}
+
+.name {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.role {
+  color: gray;
+  font-size: 0.85rem;
+}

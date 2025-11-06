@@ -1,0 +1,190 @@
+<app-navbar></app-navbar>
+<app-banner3></app-banner3>
+<div class="container my-5">
+  <!-- Top Navigation Tabs -->
+  <ul class="nav nav-tabs mb-4 justify-content-center">
+    <li class="nav-item" *ngFor="let tab of tabs">
+      <a class="nav-link" [ngClass]="{ active: activeTab === tab.key }" (click)="switchTab(tab.key)"
+        href="javascript:void(0);">
+        {{ tab.label }}
+      </a>
+    </li>
+  </ul>
+
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-4" *ngIf="activeTab !== 'message'">
+      <div class="card p-3 shadow-sm rounded-4 sidebar-card">
+        <img src="../../../assets/profile/cover.png" class="img-fluid rounded mb-3" alt="Background" />
+        <div class="d-flex align-items-center mb-2">
+          <img src="../../../assets/profile/progile1.png" class="rounded-circle me-3 user" width="80" alt="Profile"
+            style="border: 5px solid #fff !important;" />
+          <div>
+            <h5 class="mb-0">Mr. Harsha Sai Kiran</h5>
+            <p class="mb-0 text-muted descr">RedHat Asia Pacific Head</p>
+          </div>
+
+        </div>
+        <p class="text-muted mb-0 ranking"><i>#257</i></p>
+        <div class="users">
+          <h6>Role Eligibility</h6>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-light text-dark">Software Developer</span>
+            <span class="badge bg-light text-dark">App Tester</span>
+            <span class="badge bg-light text-dark">App Developer</span>
+            <span class="badge bg-light text-dark">UI Designer</span>
+          </div>
+        </div>
+        <hr />
+        <div class="mt-3 users1">
+          <h6>Skills</h6>
+          <div class="d-flex flex-wrap gap-3">
+            <span class="badge bg-secondary">HTML</span>
+            <span class="badge bg-secondary">CSS</span>
+            <span class="badge bg-secondary">Flutter</span>
+            <span class="badge bg-secondary">Java</span>
+            <span class="badge bg-secondary">UX Design</span>
+            <span class="badge bg-secondary">UI Design</span>
+            <span class="badge bg-secondary">Prototools</span>
+          </div>
+        </div>
+        <hr />
+        <div class="mt-3 users3">
+          <h6>Your Portfolio</h6>
+          <img src="../../../assets/profile/linkedin.png" class="img-fluid rounded " alt="LinkedIn Portfolio" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side Content -->
+    <div class="col-md-8">
+      <ng-container [ngSwitch]="activeTab">
+        <!-- Home Tab -->
+        <ng-container *ngSwitchCase="'home'">
+          <div class="d-flex justify-content-between mb-3">
+            <input type="text" [(ngModel)]="searchTerm" class="form-control w-75"
+              placeholder="Search for a Person, Role" />
+            <select [(ngModel)]="pageSize" class="form-select w-25 ms-2">
+              <option *ngFor="let size of [5, 10, 15]" [value]="size">{{ size }} Per Page</option>
+            </select>
+          </div>
+
+          <div *ngIf="isLoading" class="text-center my-5">
+            <div class="spinner-border text-warning" role="status"></div>
+          </div>
+
+          <div *ngIf="!isLoading" class="user7">
+            <div class="card p-3 shadow-sm rounded-4 mb-3" *ngFor="let feedback of paginatedFeedbacks()">
+              <div class="d-flex user8">
+                <img src="../../../assets/profile/progile1.png" class="rounded-circle me-3 user6" width="50" />
+                <div>
+                  <h6 class="mb-1">{{ feedback.name }}</h6>
+                  <p class="mb-0 text-muted description">{{feedback.description}}</p>
+                  <p class="mb-0 text-muted">{{ feedback.comment }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-3">
+              <button class="btn btn-outline-primary" (click)="prevPage()"
+                [disabled]="currentPage === 1"> <span>&larr;</span> Previous</button>
+              <button class="btn btn-outline-primary" (click)="nextPage()"
+                [disabled]="currentPage * pageSize >= filteredFeedbacks().length">Next<span>&rarr;</span></button>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'jobs'">
+          <div class="row">
+            <div class="col-md-4 mb-3" *ngFor="let job of jobCards">
+              <div class="card p-3 shadow-sm rounded-4 job-card">
+                <div class="d-flex align-items-center mb-2">
+                  <div class="bg-light rounded-circle me-3" style="width: 40px; height: 40px;">
+                    <img src="../../../assets/profile/progile1.png" alt="" style="width: 40px; height: 40px;">
+                  </div>
+                  <div>
+                    <h6 class="mb-0 job-title">{{ job.title }}</h6>
+                    <small class="text-muted">{{ job.company }}</small>
+                  </div>
+                </div>
+                <p class="mb-1"><strong>{{ job.location }}</strong></p>
+                <p class="mb-1">{{ job.salary }} • {{ job.type }}</p>
+                <p class="text-muted" style="font-size: 0.85rem;">{{ job.description }}</p>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Message Center -->
+        <ng-container *ngSwitchCase="'messages'">
+          <div class="chat-section">
+            <div class="chat-list">
+              <div class="chat-item active">
+                <div class="chat-name">AWS - GenAI</div>
+                <span class="badge green">Free Tech</span>
+              </div>
+              <div class="chat-item">
+                <div class="chat-name">Java - Full Stack</div>
+                <span class="badge green">Match 3</span>
+              </div>
+            </div>
+
+            <div class="chat-box">
+              <div class="messages">
+                <div class="message you">
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+                  <span>12hr ago</span>
+                </div>
+                <div class="message other">
+                  <span>Albert</span>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+                  <span>12hr ago</span>
+                </div>
+                <div class="message other">
+                  <span>Robert</span>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+                  <span>12hr ago</span>
+                </div>
+                <div class="message you">
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+                  <span>12hr ago</span>
+                </div>
+              </div>
+
+              <div class="input-box">
+                <button><i class="fa fa-paperclip"></i></button>
+                <button><i class="fa fa-image"></i></button>
+                <input type="text" placeholder="Type your message here..." />
+                <button class="send"><i class="fa fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Feedback Form -->
+        <ng-container *ngSwitchCase="'feedback'">
+          <div class="card p-4 shadow-sm rounded-4 feedback-form">
+            <h6 class="mb-2">Feedback Form</h6>
+            <p class="text-muted" style="font-size: 0.9rem;">
+              Leave your feedback to help us improve. Your view matters!
+            </p>
+
+            <div class="mb-3">
+              <label for="feedbackText" class="form-label fw-semibold">Explain your view :</label>
+              <textarea id="feedbackText" class="form-control" [(ngModel)]="feedbackText" rows="5"
+                placeholder="Write your feedback here..."></textarea>
+            </div>
+
+            <button class="btn btn-submit user-submit" (click)="submitFeedback()">Submit</button>
+
+            <div *ngIf="feedbackSuccess" class="mt-3 text-success fw-semibold">
+              ✅ Thank you for your feedback!
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+  </div>
+</div>
+<app-freelearning></app-freelearning>
+<app-footer></app-footer>

@@ -1,0 +1,19 @@
+<section class="dashboard">
+  <app-navbar></app-navbar>
+  <div class="dashboard-container">
+    <div class="dashboard-left">
+      <app-skill-rank [skillPoints]="user?.skillPoints" [skillBadges]="user?.skillBadges"></app-skill-rank>
+      <app-task-completed [taskSubmissions]="taskSubmissions"></app-task-completed>
+    </div>
+    <div class="dashboard-main">
+      <section class="welcome-block">
+        <h2>Welcome back, {{ user?.fullName || 'User' }}!</h2>
+        <p>Your progress this week is awesome. Let's keep it up and get a lot of points reward!</p>
+        <button class="dashboard-button">Find Course</button>
+      </section>
+      <app-upcoming-submission></app-upcoming-submission>
+      <app-course-lis [enrolledCourses]="enrolledCourses"></app-course-lis>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</section>

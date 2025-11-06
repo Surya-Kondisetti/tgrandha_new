@@ -1,0 +1,27 @@
+<div class="skill-rank">
+  <div class="skill-header-section">
+    <h1>Skill Rank</h1>
+    <button>View Rank List</button>
+  </div>
+  <div class="skill-main-row">
+    <div class="skill-progress-col">
+      <app-circular-progress [value]="skillPoints" [max]="max" [size]="size" [stroke]="stroke"></app-circular-progress>
+    </div>
+    <div class="skill-score-col">
+      <div class="score-row">
+        <div class="data">
+          <img src="../../../../assets/icons/Ticket Star.png" class="skill-icon" alt="badge" />
+          <span class="score-value">{{ skillBadges }} <span class="score-max">/ 50</span></span>
+        </div>
+        <span class="score-label">Skill Badge Reward</span>
+      </div>
+      <div class="score-row">
+        <div class="data">
+          <img src="../../../../assets/icons/Star.png" class="skill-icon" alt="star" />
+          <span class="score-value">{{ skillPoints }}</span>
+        </div>
+        <span class="score-label">Star Skill Point</span>
+      </div>
+    </div>
+  </div>
+</div>

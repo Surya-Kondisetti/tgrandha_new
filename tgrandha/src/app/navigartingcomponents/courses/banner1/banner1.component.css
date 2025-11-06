@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f8f9fa;
+}
+
+.fullscreen-container {
+
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  padding: 100px;
+}
+
+.header h1 {
+  font-size: 3.5em;
+  color: #1a3c5e;
+  display: inline;
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  max-width: 20%;
+}
+
+.header span {
+  background-color: #32BCA3;
+  border-radius: 10rem;
+  padding: 2%;
+  font-size: 0.8em;
+  vertical-align: middle;
+}
+
+.header p {
+  font-size: 1.2em;
+  color: #5a6b7c;
+  margin-top: 10px;
+}
+
+.capsule-container {
+  display: flex;
+  overflow-x: auto;
+  width: 100%;
+  gap: 20px;
+}
+
+.capsule-container::-webkit-scrollbar {
+  display: none;
+}
+
+.capsule-card {
+  flex: 0 0 auto;
+  min-width: 300px;
+  max-width: 300px;
+  height: auto;
+  min-height: 350px;
+  border-top-left-radius: 200px;
+  border-top-right-radius: 200px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  position: relative;
+  margin: 0px 10px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding-bottom: 60px;
+  /* Space for the icon */
+}
+
+.card-content {
+  padding: 20px;
+  text-align: center;
+  color: white;
+  background: rgba(0, 0, 0, 0.3);
+  /* Semi-transparent background for readability */
+  border-top-left-radius: 100px;
+  border-top-right-radius: 100px;
+}
+
+.card-content h3 {
+  margin: 0;
+  font-size: 1.2em;
+  word-wrap: break-word;
+}
+
+.capsule-card::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" opacity="0.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14l-6 6h4v4h4v-4h4l-6-6z"/></svg>') no-repeat center;
+  background-size: contain;
+}
+
+.card-1,
+.card-4 {
+  background-color: #2CA893;
+}
+
+.card-2,
+.card-5 {
+  background-color: #FD8C37;
+}
+
+.card-3 {
+  background-color: #8F97A0;
+}
+
+.capsule-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.capsule-container::-webkit-scrollbar-thumb {
+  background-color: #8F97A0;
+  border-radius: 4px;
+}
+
+.capsule-container::-webkit-scrollbar-track {
+  background-color: #e0e0e0;
+}
